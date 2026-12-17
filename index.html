@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPMB Online 2027/2028 — PPTQ Nurul Huda Jambu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f0f7f4;
+      color: #1f2937;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 25px rgba(6, 95, 70, 0.15);
+    }
+    .form-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border: none;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #065f46;
+      border-bottom: 2px solid #d1fae5;
+      padding-bottom: 0.5rem;
+      margin-top: 1.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .btn-emerald {
+      background-color: #059669;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      border: none;
+      transition: background-color 0.2s ease;
+    }
+    .btn-emerald:hover {
+      background-color: #047857;
+      color: #ffffff;
+    }
+    .btn-emerald:disabled {
+      background-color: #6ee7b7;
+    }
+    .form-label {
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 576px) {
+      .form-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body class="py-4">
+
+<div class="container" style="max-width: 780px;">
+  <!-- Header -->
+  <div class="hero-card text-center">
+    <span class="badge bg-light text-success mb-2 px-3 py-2 rounded-pill">Tahun Pelajaran 2027/2028</span>
+    <h2 class="fw-bold mb-1">Formulir SPMB Online</h2>
+    <p class="mb-2 opacity-90">PPTQ Nurul Huda Jambu — Kabupaten Semarang</p>
+    <small class="opacity-75">Bantuan: 0856-4334-9577 (Viva) / 0812-2627-6803 (Ahmad)</small>
+  </div>
+
+  <!-- Pesan Sukses -->
+  <div id="successBox" class="form-card text-center d-none">
+    <div class="display-4 text-success mb-3">&#9989;</div>
+    <h4 class="fw-bold text-success">Alhamdulillah, Pendaftaran Berhasil!</h4>
+    <p class="text-muted mt-2">
+      Data pendaftaran Ananda telah kami terima. Silakan lakukan konfirmasi pembayaran biaya pendaftaran
+      (<strong>Rp 100.000</strong> ke <strong>BRI 6096-01-017067-53-9</strong> a.n. Pondok Pesantren Nurul Huda)
+      melalui WhatsApp admin.
+    </p>
+    <a href="https://wa.me/6285643349577?text=Assalamu'alaikum%20Admin,%20saya%20sudah%20mengisi%20formulir%20SPMB%20online."
+       target="_blank" rel="noopener noreferrer" class="btn btn-emerald mt-2">
+      Konfirmasi via WhatsApp
+    </a>
+  </div>
+
+  <!-- Alert Error -->
+  <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+
+  <!-- Formulir -->
+  <form id="spmbForm" class="form-card">
+
+    <!-- BAGIAN 1 -->
+    <div class="section-title mt-0">1. Data Calon Santri</div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label" for="jenjang">Jenjang Pilihan *</label>
+        <select class="form-select" id="jenjang" required>
+          <option value="">-- Pilih --</option>
+          <option value="MTs">MTs</option>
+          <option value="MA">MA</option>
+        </select>
+      </div>
+      <div class="col-md-8">
+        <label class="form-label" for="nama">Nama Lengkap *</label>
+        <input type="text" class="form-control" id="nama" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="nisn">NISN *</label>
+        <input type="number" class="form-control" id="nisn" placeholder="Nomor Induk Siswa Nasional" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="nik">NIK *</label>
+        <input type="number" class="form-control" id="nik" placeholder="16 digit NIK" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="tempatLahir">Tempat Lahir *</label>
+        <input type="text" class="form-control" id="tempatLahir" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="tanggalLahir">Tanggal Lahir *</label>
+        <input type="date" class="form-control" id="tanggalLahir" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="noHp">No. Handphone / WA Aktif *</label>
+        <input type="tel" class="form-control" id="noHp" placeholder="08xxxxxxxxxx" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="tempatTinggal">Status Tempat Tinggal *</label>
+        <select class="form-select" id="tempatTinggal" required>
+          <option value="Bersama Orang Tua">Bersama Orang Tua</option>
+          <option value="Kost">Kost</option>
+          <option value="Ikut Wali">Ikut Wali</option>
+          <option value="Pesantren">Pesantren</option>
+          <option value="Panti Asuhan">Panti Asuhan</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="alamat">Alamat Lengkap *</label>
+        <textarea class="form-control" id="alamat" rows="2" placeholder="Dusun/Jl, RT/RW, Desa/Kelurahan, Kecamatan, Kabupaten, Kode Pos" required></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="asalSekolah">Asal Sekolah *</label>
+        <input type="text" class="form-control" id="asalSekolah" placeholder="Contoh: SDN 1 Jambu / MI Al-Hidayah" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="statusKeluarga">Status dalam Keluarga *</label>
+        <select class="form-select" id="statusKeluarga" required>
+          <option value="Anak Kandung">Anak Kandung</option>
+          <option value="Anak Angkat">Anak Angkat</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="anakKe">Anak ke- *</label>
+        <input type="number" class="form-control" id="anakKe" min="1" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="jmlSaudara">Jml Saudara Kandung *</label>
+        <input type="number" class="form-control" id="jmlSaudara" min="0" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="riwayatPenyakit">Riwayat Penyakit</label>
+        <input type="text" class="form-control" id="riwayatPenyakit" placeholder="Kosongkan jika tidak ada">
+      </div>
+    </div>
+
+    <!-- BAGIAN 2 -->
+    <div class="section-title">2. Data Orang Tua</div>
+    <small class="text-muted d-block mb-3">Isi dengan tanda "-" jika sudah tiada.</small>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="namaAyah">Nama Ayah *</label>
+        <input type="text" class="form-control" id="namaAyah" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="nikThnAyah">NIK &amp; Tahun Lahir Ayah *</label>
+        <input type="text" class="form-control" id="nikThnAyah" placeholder="Contoh: 3322xxxx / 1978" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="kerjaPendAyah">Pekerjaan &amp; Pendidikan Ayah *</label>
+        <input type="text" class="form-control" id="kerjaPendAyah" placeholder="Contoh: Wiraswasta / SMA" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="penghasilanAyah">Penghasilan Ayah/Bulan *</label>
+        <select class="form-select" id="penghasilanAyah" required>
+          <option value="< Rp 1.000.000">&lt; Rp 1.000.000</option>
+          <option value="Rp 1–3 juta">Rp 1–3 juta</option>
+          <option value="Rp 3–5 juta">Rp 3–5 juta</option>
+          <option value="> Rp 5.000.000">&gt; Rp 5.000.000</option>
+        </select>
+      </div>
+
+      <div class="col-md-6 mt-3">
+        <label class="form-label" for="namaIbu">Nama Ibu *</label>
+        <input type="text" class="form-control" id="namaIbu" required>
+      </div>
+      <div class="col-md-6 mt-3">
+        <label class="form-label" for="nikThnIbu">NIK &amp; Tahun Lahir Ibu *</label>
+        <input type="text" class="form-control" id="nikThnIbu" placeholder="Contoh: 3322xxxx / 1982" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="kerjaPendIbu">Pekerjaan &amp; Pendidikan Ibu *</label>
+        <input type="text" class="form-control" id="kerjaPendIbu" placeholder="Contoh: IRT / SMP" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="penghasilanIbu">Penghasilan Ibu/Bulan *</label>
+        <select class="form-select" id="penghasilanIbu" required>
+          <option value="Tidak Berpenghasilan">Tidak Berpenghasilan</option>
+          <option value="< Rp 1.000.000">&lt; Rp 1.000.000</option>
+          <option value="Rp 1–3 juta">Rp 1–3 juta</option>
+          <option value="Rp 3–5 juta">Rp 3–5 juta</option>
+          <option value="> Rp 5.000.000">&gt; Rp 5.000.000</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- BAGIAN 3 -->
+    <div class="section-title">3. Data Wali (Opsional)</div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label" for="namaWali">Nama Wali</label>
+        <input type="text" class="form-control" id="namaWali">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="kerjaWali">Pekerjaan &amp; Penghasilan</label>
+        <input type="text" class="form-control" id="kerjaWali">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="nikThnWali">NIK &amp; Tahun Lahir</label>
+        <input type="text" class="form-control" id="nikThnWali">
+      </div>
+    </div>
+
+    <!-- BAGIAN 4 -->
+    <div class="section-title">4. Upload Berkas</div>
+    <small class="text-muted d-block mb-3">Format file: JPG, PNG, atau PDF (Disarankan maksimal 2 MB per file).</small>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="pasFoto">Pas Foto 3x4 *</label>
+        <input type="file" class="form-control" id="pasFoto" accept="image/*,.pdf" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="akta">Akta Kelahiran *</label>
+        <input type="file" class="form-control" id="akta" accept="image/*,.pdf" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="kk">Kartu Keluarga (KK) *</label>
+        <input type="file" class="form-control" id="kk" accept="image/*,.pdf" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="skl">Surat Keterangan Lulus (SKL) *</label>
+        <input type="file" class="form-control" id="skl" accept="image/*,.pdf" required>
+      </div>
+    </div>
+
+    <!-- Tombol Submit -->
+    <div class="text-center mt-4 pt-2">
+      <button type="submit" id="btnSubmit" class="btn btn-emerald w-100">
+        Kirim Formulir Pendaftaran
+      </button>
+      <div id="loadingText" class="text-success fw-semibold mt-2 d-none">
+        &#9203; Sedang mengunggah berkas &amp; menyimpan data, mohon tunggu sebentar...
+      </div>
+    </div>
+  </form>
+
+  <footer class="text-center text-muted small mt-4 pb-3">
+    &copy; 2027 PPTQ Nurul Huda Jambu — Kabupaten Semarang
+  </footer>
+</div>
+
+<script>
+  // GANTI URL DI BAWAH DENGAN WEB APP URL DARI DEPLOYMENT APPS SCRIPT ANDA
+  const SCRIPT_URL = 'PASTE_WEB_APP_URL_APPS_SCRIPT_DI_SINI';
+
+  const readFile = (input) => {
+    return new Promise((resolve, reject) => {
+      const file = input.files[0];
+      if (!file) return resolve(null);
+      if (file.size > 5 * 1024 * 1024) {
+        return reject(new Error(`Ukuran file "${file.name}" melebihi 5 MB.`));
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        resolve({
+          name: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          data: e.target.result.split(',')[1]
+        });
+      };
+      reader.onerror = () => reject(new Error(`Gagal membaca file "${file.name}".`));
+      reader.readAsDataURL(file);
+    });
+  };
+
+  document.getElementById('spmbForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('btnSubmit');
+    const loading = document.getElementById('loadingText');
+    const errorBox = document.getElementById('errorBox');
+    const successBox = document.getElementById('successBox');
+
+    errorBox.classList.add('d-none');
+
+    if (SCRIPT_URL === 'PASTE_WEB_APP_URL_APPS_SCRIPT_DI_SINI') {
+      errorBox.textContent = 'Web App URL belum diatur di dalam file index.html.';
+      errorBox.classList.remove('d-none');
+      return;
+    }
+
+    btn.disabled = true;
+    loading.classList.remove('d-none');
+
+    try {
+      const [pasFoto, akta, kk, skl] = await Promise.all([
+        readFile(document.getElementById('pasFoto')),
+        readFile(document.getElementById('akta')),
+        readFile(document.getElementById('kk')),
+        readFile(document.getElementById('skl'))
+      ]);
+
+      const payload = {
+        jenjang: document.getElementById('jenjang').value,
+        nama: document.getElementById('nama').value.trim(),
+        nisn: document.getElementById('nisn').value.trim(),
+        nik: document.getElementById('nik').value.trim(),
+        tempatLahir: document.getElementById('tempatLahir').value.trim(),
+        tanggalLahir: document.getElementById('tanggalLahir').value,
+        noHp: document.getElementById('noHp').value.trim(),
+        tempatTinggal: document.getElementById('tempatTinggal').value,
+        alamat: document.getElementById('alamat').value.trim(),
+        asalSekolah: document.getElementById('asalSekolah').value.trim(),
+        statusKeluarga: document.getElementById('statusKeluarga').value,
+        anakKe: document.getElementById('anakKe').value,
+        jmlSaudara: document.getElementById('jmlSaudara').value,
+        riwayatPenyakit: document.getElementById('riwayatPenyakit').value.trim(),
+        namaAyah: document.getElementById('namaAyah').value.trim(),
+        nikThnAyah: document.getElementById('nikThnAyah').value.trim(),
+        kerjaPendAyah: document.getElementById('kerjaPendAyah').value.trim(),
+        penghasilanAyah: document.getElementById('penghasilanAyah').value,
+        namaIbu: document.getElementById('namaIbu').value.trim(),
+        nikThnIbu: document.getElementById('nikThnIbu').value.trim(),
+        kerjaPendIbu: document.getElementById('kerjaPendIbu').value.trim(),
+        penghasilanIbu: document.getElementById('penghasilanIbu').value,
+        namaWali: document.getElementById('namaWali').value.trim(),
+        kerjaWali: document.getElementById('kerjaWali').value.trim(),
+        nikThnWali: document.getElementById('nikThnWali').value.trim(),
+        pasFoto,
+        akta,
+        kk,
+        skl
+      };
+
+      // Menggunakan Content-Type: text/plain agar terhindar dari CORS preflight di GitHub Pages -> Apps Script
+      const response = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (result.status === 'success') {
+        document.getElementById('spmbForm').classList.add('d-none');
+        successBox.classList.remove('d-none');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        throw new Error(result.message || 'Terjadi kesalahan saat menyimpan data.');
+      }
+    } catch (err) {
+      errorBox.textContent = 'Gagal mengirim pendaftaran: ' + err.message;
+      errorBox.classList.remove('d-none');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } finally {
+      btn.disabled = false;
+      loading.classList.add('d-none');
+    }
+  });
+</script>
+
+</body>
+</html>
