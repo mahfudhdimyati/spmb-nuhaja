@@ -16,9 +16,36 @@
       background: linear-gradient(135deg, #065f46 0%, #047857 100%);
       color: #ffffff;
       border-radius: 16px;
-      padding: 2rem 1.5rem;
+      padding: 1.75rem 1.5rem;
       margin-bottom: 1.5rem;
       box-shadow: 0 10px 25px rgba(6, 95, 70, 0.15);
+    }
+    .header-logos {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo-wrap {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .hero-text {
+      flex: 1;
+      text-align: center;
     }
     .form-card {
       background: #ffffff;
@@ -57,6 +84,23 @@
       font-size: 0.9rem;
     }
     @media (max-width: 576px) {
+      .hero-card {
+        padding: 1.25rem 1rem;
+      }
+      .header-logos {
+        gap: 0.65rem;
+      }
+      .logo-wrap {
+        width: 50px;
+        height: 50px;
+        padding: 4px;
+      }
+      .hero-text h2 {
+        font-size: 1.25rem;
+      }
+      .hero-text p {
+        font-size: 0.85rem;
+      }
       .form-card {
         padding: 1.25rem;
       }
@@ -66,12 +110,27 @@
 <body class="py-4">
 
 <div class="container" style="max-width: 780px;">
-  <!-- Header -->
-  <div class="hero-card text-center">
-    <span class="badge bg-light text-success mb-2 px-3 py-2 rounded-pill">Tahun Pelajaran 2027/2028</span>
-    <h2 class="fw-bold mb-1">Formulir SPMB Online</h2>
-    <p class="mb-2 opacity-90">PPTQ Nurul Huda Jambu — Kabupaten Semarang</p>
-    <small class="opacity-75">Bantuan: 0856-4334-9577 (Viva) / 0812-2627-6803 (Ahmad)</small>
+  <!-- Header dengan 2 Logo -->
+  <div class="hero-card">
+    <div class="header-logos">
+      <!-- Kiri: Logo Kemenag -->
+      <div class="logo-wrap">
+        <img src="logo-kemenag.png" alt="Logo Kemenag">
+      </div>
+
+      <!-- Tengah: Judul -->
+      <div class="hero-text">
+        <span class="badge bg-light text-success mb-2 px-3 py-1 rounded-pill" style="font-size: 0.78rem;">Tahun Pelajaran 2027/2028</span>
+        <h2 class="fw-bold mb-1">Formulir SPMB Online</h2>
+        <p class="mb-1 opacity-90">PPTQ Nurul Huda Jambu — Kabupaten Semarang</p>
+        <small class="opacity-75 d-block">Bantuan: 0856-4334-9577 (Viva) / 0812-2627-6803 (Ahmad)</small>
+      </div>
+
+      <!-- Kanan: Logo Yayasan / MTs -->
+      <div class="logo-wrap">
+        <img src="logo-mts.png" alt="Logo Yayasan">
+      </div>
+    </div>
   </div>
 
   <!-- Pesan Sukses -->
@@ -277,7 +336,7 @@
 
 <script>
   // GANTI URL DI BAWAH DENGAN WEB APP URL DARI DEPLOYMENT APPS SCRIPT ANDA
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwAeScseIlfujic3uXvrGiFZ6VsQZKgBfYpLgPdcF8cmNGr2SuOgmAb_jL5ZOyXEB4_PQ/exec';
+  const SCRIPT_URL = 'PASTE_WEB_APP_URL_APPS_SCRIPT_DI_SINI';
 
   const readFile = (input) => {
     return new Promise((resolve, reject) => {
