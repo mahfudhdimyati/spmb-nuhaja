@@ -298,23 +298,54 @@
 
     <!-- BAGIAN 4 -->
     <div class="section-title">4. Upload Berkas</div>
-    <small class="text-muted d-block mb-3">Format file: JPG, PNG, atau PDF (Disarankan maksimal 2 MB per file).</small>
+    <div class="alert alert-warning border-warning d-flex align-items-center mb-3" role="alert" style="background-color: #fff3cd; border-left: 5px solid #d97706 !important;">
+      <div>
+        <strong style="color: #b91c1c; font-size: 0.95rem;">
+          &#9888;&#65039; Harap membawa berkas fisik yang telah diunggah saat melakukan daftar ulang.
+        </strong>
+      </div>
+    </div>
+    <small class="text-muted d-block mb-3">Format file: JPG, PNG, atau PDF (Disarankan maksimal 2 MB per file). Anda dapat memilih file dari galeri/penyimpanan atau <strong>memfoto langsung menggunakan kamera HP</strong>.</small>
     <div class="row g-3">
       <div class="col-md-6">
         <label class="form-label" for="pasFoto">Pas Foto 3x4 *</label>
-        <input type="file" class="form-control" id="pasFoto" accept="image/*,.pdf" required>
+        <div class="input-group">
+          <input type="file" class="form-control" id="pasFoto" accept="image/*,.pdf" required>
+          <button type="button" class="btn btn-outline-success" onclick="bukaKamera('pasFoto')" title="Foto langsung dari kamera">
+            &#128247; Foto
+          </button>
+        </div>
+        <input type="file" id="cam_pasFoto" accept="image/*" capture="environment" class="d-none" onchange="salinKeInput('cam_pasFoto', 'pasFoto')">
       </div>
       <div class="col-md-6">
         <label class="form-label" for="akta">Akta Kelahiran *</label>
-        <input type="file" class="form-control" id="akta" accept="image/*,.pdf" required>
+        <div class="input-group">
+          <input type="file" class="form-control" id="akta" accept="image/*,.pdf" required>
+          <button type="button" class="btn btn-outline-success" onclick="bukaKamera('akta')" title="Foto langsung dari kamera">
+            &#128247; Foto
+          </button>
+        </div>
+        <input type="file" id="cam_akta" accept="image/*" capture="environment" class="d-none" onchange="salinKeInput('cam_akta', 'akta')">
       </div>
       <div class="col-md-6">
         <label class="form-label" for="kk">Kartu Keluarga (KK) *</label>
-        <input type="file" class="form-control" id="kk" accept="image/*,.pdf" required>
+        <div class="input-group">
+          <input type="file" class="form-control" id="kk" accept="image/*,.pdf" required>
+          <button type="button" class="btn btn-outline-success" onclick="bukaKamera('kk')" title="Foto langsung dari kamera">
+            &#128247; Foto
+          </button>
+        </div>
+        <input type="file" id="cam_kk" accept="image/*" capture="environment" class="d-none" onchange="salinKeInput('cam_kk', 'kk')">
       </div>
       <div class="col-md-6">
         <label class="form-label" for="skl">Surat Keterangan Lulus (SKL) *</label>
-        <input type="file" class="form-control" id="skl" accept="image/*,.pdf" required>
+        <div class="input-group">
+          <input type="file" class="form-control" id="skl" accept="image/*,.pdf" required>
+          <button type="button" class="btn btn-outline-success" onclick="bukaKamera('skl')" title="Foto langsung dari kamera">
+            &#128247; Foto
+          </button>
+        </div>
+        <input type="file" id="cam_skl" accept="image/*" capture="environment" class="d-none" onchange="salinKeInput('cam_skl', 'skl')">
       </div>
     </div>
 
@@ -337,6 +368,21 @@
 <script>
   // GANTI URL DI BAWAH DENGAN WEB APP URL DARI DEPLOYMENT APPS SCRIPT ANDA
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwAeScseIlfujic3uXvrGiFZ6VsQZKgBfYpLgPdcF8cmNGr2SuOgmAb_jL5ZOyXEB4_PQ/exec';
+
+  function bukaKamera(targetId) {
+    const camInput = document.getElementById('cam_' + targetId);
+    if (camInput) camInput.click();
+  }
+
+  function salinKeInput(camId, targetId) {
+    const camInput = document.getElementById(camId);
+    const targetInput = document.getElementById(targetId);
+    if (camInput.files && camInput.files.length > 0) {
+      const dt = new DataTransfer();
+      dt.items.add(camInput.files[0]);
+      targetInput.files = dt.files;
+    }
+  }
 
   const readFile = (input) => {
     return new Promise((resolve, reject) => {
