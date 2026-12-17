@@ -128,7 +128,7 @@
 
       <!-- Kanan: Logo Yayasan / MTs -->
       <div class="logo-wrap">
-        <img src="logo-mts.png" alt="Logo Yayasan">
+        <img src="logo-yayasan.png" alt="Logo Yayasan">
       </div>
     </div>
   </div>
@@ -368,7 +368,7 @@
 
     errorBox.classList.add('d-none');
 
-    if (SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbwAeScseIlfujic3uXvrGiFZ6VsQZKgBfYpLgPdcF8cmNGr2SuOgmAb_jL5ZOyXEB4_PQ/exec') {
+    if (!SCRIPT_URL || SCRIPT_URL === 'PASTE_WEB_APP_URL_APPS_SCRIPT_DI_SINI') {
       errorBox.textContent = 'Web App URL belum diatur di dalam file index.html.';
       errorBox.classList.remove('d-none');
       return;
