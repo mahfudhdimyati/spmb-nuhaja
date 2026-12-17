@@ -123,7 +123,7 @@
         <span class="badge bg-light text-success mb-2 px-3 py-1 rounded-pill" style="font-size: 0.78rem;">Tahun Pelajaran 2027/2028</span>
         <h2 class="fw-bold mb-1">Formulir SPMB Online</h2>
         <p class="mb-1 opacity-90">PPTQ Nurul Huda Jambu — Kabupaten Semarang</p>
-        <small class="opacity-75 d-block">Bantuan: 0856-4334-9577 (Viva) / 0812-2627-6803 (Ahmad)</small>
+        <small class="opacity-75 d-block">Bantuan: 0856-4334-9577 (Viva) / 0851-8333-3406 (Hadani Abdurrohman)</small>
       </div>
 
       <!-- Kanan: Logo Yayasan / MTs -->
@@ -177,43 +177,29 @@
         <label class="form-label" for="nik">NIK *</label>
         <input type="number" class="form-control" id="nik" placeholder="16 digit NIK" required>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-5">
         <label class="form-label" for="tempatLahir">Tempat Lahir *</label>
         <input type="text" class="form-control" id="tempatLahir" required>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-5">
         <label class="form-label" for="tanggalLahir">Tanggal Lahir *</label>
-        <input type="date" class="form-control" id="tanggalLahir" required>
+        <input type="date" class="form-control" id="tanggalLahir" onchange="hitungUmur('tanggalLahir', 'umur')" required>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-2">
+        <label class="form-label" for="umur">Usia (Thn)</label>
+        <input type="text" class="form-control bg-light" id="umur" placeholder="-" readonly>
+      </div>
+      <div class="col-md-12">
         <label class="form-label" for="noHp">No. Handphone / WA Aktif *</label>
         <input type="tel" class="form-control" id="noHp" placeholder="08xxxxxxxxxx" required>
-      </div>
-      <div class="col-md-6">
-        <label class="form-label" for="tempatTinggal">Status Tempat Tinggal *</label>
-        <select class="form-select" id="tempatTinggal" required>
-          <option value="Bersama Orang Tua">Bersama Orang Tua</option>
-          <option value="Kost">Kost</option>
-          <option value="Ikut Wali">Ikut Wali</option>
-          <option value="Pesantren">Pesantren</option>
-          <option value="Panti Asuhan">Panti Asuhan</option>
-          <option value="Lainnya">Lainnya</option>
-        </select>
       </div>
       <div class="col-12">
         <label class="form-label" for="alamat">Alamat Lengkap *</label>
         <textarea class="form-control" id="alamat" rows="2" placeholder="Dusun/Jl, RT/RW, Desa/Kelurahan, Kecamatan, Kabupaten, Kode Pos" required></textarea>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-12">
         <label class="form-label" for="asalSekolah">Asal Sekolah *</label>
         <input type="text" class="form-control" id="asalSekolah" placeholder="Contoh: SDN 1 Jambu / MI Al-Hidayah" required>
-      </div>
-      <div class="col-md-6">
-        <label class="form-label" for="statusKeluarga">Status dalam Keluarga *</label>
-        <select class="form-select" id="statusKeluarga" required>
-          <option value="Anak Kandung">Anak Kandung</option>
-          <option value="Anak Angkat">Anak Angkat</option>
-        </select>
       </div>
       <div class="col-md-4">
         <label class="form-label" for="anakKe">Anak ke- *</label>
@@ -233,19 +219,57 @@
     <div class="section-title">2. Data Orang Tua</div>
     <small class="text-muted d-block mb-3">Isi dengan tanda "-" jika sudah tiada.</small>
     <div class="row g-3">
+      <!-- Data Ayah -->
+      <div class="col-12">
+        <h6 class="fw-bold text-success mb-0">Data Ayah</h6>
+      </div>
       <div class="col-md-6">
         <label class="form-label" for="namaAyah">Nama Ayah *</label>
         <input type="text" class="form-control" id="namaAyah" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label" for="nikThnAyah">NIK &amp; Tahun Lahir Ayah *</label>
-        <input type="text" class="form-control" id="nikThnAyah" placeholder="Contoh: 3322xxxx / 1978" required>
+        <label class="form-label" for="nikAyah">NIK Ayah *</label>
+        <input type="number" class="form-control" id="nikAyah" placeholder="16 digit NIK" required>
       </div>
-      <div class="col-md-6">
-        <label class="form-label" for="kerjaPendAyah">Pekerjaan &amp; Pendidikan Ayah *</label>
-        <input type="text" class="form-control" id="kerjaPendAyah" placeholder="Contoh: Wiraswasta / SMA" required>
+      <div class="col-md-5">
+        <label class="form-label" for="tempatLahirAyah">Tempat Lahir Ayah *</label>
+        <input type="text" class="form-control" id="tempatLahirAyah" required>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-5">
+        <label class="form-label" for="tanggalLahirAyah">Tanggal Lahir Ayah *</label>
+        <input type="date" class="form-control" id="tanggalLahirAyah" onchange="hitungUmur('tanggalLahirAyah', 'umurAyah')" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="umurAyah">Usia (Thn)</label>
+        <input type="text" class="form-control bg-light" id="umurAyah" placeholder="-" readonly>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="kerjaAyah">Pekerjaan Ayah *</label>
+        <select class="form-select" id="kerjaAyah" required>
+          <option value="">-- Pilih --</option>
+          <option value="PNS">PNS</option>
+          <option value="TNI/POLRI">TNI/POLRI</option>
+          <option value="Peg. Swasta">Peg. Swasta</option>
+          <option value="Wira Swasta">Wira Swasta</option>
+          <option value="Petani/ Pedagang/ Pekebunan/ Peternak">Petani/ Pedagang/ Pekebunan/ Peternak</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="pendAyah">Pendidikan Ayah *</label>
+        <select class="form-select" id="pendAyah" required>
+          <option value="">-- Pilih --</option>
+          <option value="SD">SD</option>
+          <option value="SMP">SMP</option>
+          <option value="SMA">SMA</option>
+          <option value="D1">D1</option>
+          <option value="D2">D2</option>
+          <option value="D3">D3</option>
+          <option value="S1">S1</option>
+          <option value="S2">S2</option>
+          <option value="S3">S3</option>
+        </select>
+      </div>
+      <div class="col-md-4">
         <label class="form-label" for="penghasilanAyah">Penghasilan Ayah/Bulan *</label>
         <select class="form-select" id="penghasilanAyah" required>
           <option value="< Rp 1.000.000">&lt; Rp 1.000.000</option>
@@ -255,19 +279,57 @@
         </select>
       </div>
 
-      <div class="col-md-6 mt-3">
+      <!-- Data Ibu -->
+      <div class="col-12 mt-4">
+        <h6 class="fw-bold text-success mb-0">Data Ibu</h6>
+      </div>
+      <div class="col-md-6">
         <label class="form-label" for="namaIbu">Nama Ibu *</label>
         <input type="text" class="form-control" id="namaIbu" required>
       </div>
-      <div class="col-md-6 mt-3">
-        <label class="form-label" for="nikThnIbu">NIK &amp; Tahun Lahir Ibu *</label>
-        <input type="text" class="form-control" id="nikThnIbu" placeholder="Contoh: 3322xxxx / 1982" required>
-      </div>
       <div class="col-md-6">
-        <label class="form-label" for="kerjaPendIbu">Pekerjaan &amp; Pendidikan Ibu *</label>
-        <input type="text" class="form-control" id="kerjaPendIbu" placeholder="Contoh: IRT / SMP" required>
+        <label class="form-label" for="nikIbu">NIK Ibu *</label>
+        <input type="number" class="form-control" id="nikIbu" placeholder="16 digit NIK" required>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-5">
+        <label class="form-label" for="tempatLahirIbu">Tempat Lahir Ibu *</label>
+        <input type="text" class="form-control" id="tempatLahirIbu" required>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label" for="tanggalLahirIbu">Tanggal Lahir Ibu *</label>
+        <input type="date" class="form-control" id="tanggalLahirIbu" onchange="hitungUmur('tanggalLahirIbu', 'umurIbu')" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="umurIbu">Usia (Thn)</label>
+        <input type="text" class="form-control bg-light" id="umurIbu" placeholder="-" readonly>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="kerjaIbu">Pekerjaan Ibu *</label>
+        <select class="form-select" id="kerjaIbu" required>
+          <option value="">-- Pilih --</option>
+          <option value="PNS">PNS</option>
+          <option value="TNI/POLRI">TNI/POLRI</option>
+          <option value="Peg. Swasta">Peg. Swasta</option>
+          <option value="Wira Swasta">Wira Swasta</option>
+          <option value="Petani/ Pedagang/ Pekebunan/ Peternak">Petani/ Pedagang/ Pekebunan/ Peternak</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="pendIbu">Pendidikan Ibu *</label>
+        <select class="form-select" id="pendIbu" required>
+          <option value="">-- Pilih --</option>
+          <option value="SD">SD</option>
+          <option value="SMP">SMP</option>
+          <option value="SMA">SMA</option>
+          <option value="D1">D1</option>
+          <option value="D2">D2</option>
+          <option value="D3">D3</option>
+          <option value="S1">S1</option>
+          <option value="S2">S2</option>
+          <option value="S3">S3</option>
+        </select>
+      </div>
+      <div class="col-md-4">
         <label class="form-label" for="penghasilanIbu">Penghasilan Ibu/Bulan *</label>
         <select class="form-select" id="penghasilanIbu" required>
           <option value="Tidak Berpenghasilan">Tidak Berpenghasilan</option>
@@ -369,6 +431,23 @@
   // GANTI URL DI BAWAH DENGAN WEB APP URL DARI DEPLOYMENT APPS SCRIPT ANDA
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwAeScseIlfujic3uXvrGiFZ6VsQZKgBfYpLgPdcF8cmNGr2SuOgmAb_jL5ZOyXEB4_PQ/exec';
 
+  function hitungUmur(tglId, umurId) {
+    const tglVal = document.getElementById(tglId).value;
+    const umurInput = document.getElementById(umurId);
+    if (!tglVal) {
+      umurInput.value = '';
+      return;
+    }
+    const today = new Date();
+    const birthDate = new Date(tglVal);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    umurInput.value = age >= 0 ? age : 0;
+  }
+
   function bukaKamera(targetId) {
     const camInput = document.getElementById('cam_' + targetId);
     if (camInput) camInput.click();
@@ -438,21 +517,28 @@
         nik: document.getElementById('nik').value.trim(),
         tempatLahir: document.getElementById('tempatLahir').value.trim(),
         tanggalLahir: document.getElementById('tanggalLahir').value,
+        umur: document.getElementById('umur').value,
         noHp: document.getElementById('noHp').value.trim(),
-        tempatTinggal: document.getElementById('tempatTinggal').value,
         alamat: document.getElementById('alamat').value.trim(),
         asalSekolah: document.getElementById('asalSekolah').value.trim(),
-        statusKeluarga: document.getElementById('statusKeluarga').value,
         anakKe: document.getElementById('anakKe').value,
         jmlSaudara: document.getElementById('jmlSaudara').value,
         riwayatPenyakit: document.getElementById('riwayatPenyakit').value.trim(),
         namaAyah: document.getElementById('namaAyah').value.trim(),
-        nikThnAyah: document.getElementById('nikThnAyah').value.trim(),
-        kerjaPendAyah: document.getElementById('kerjaPendAyah').value.trim(),
+        nikAyah: document.getElementById('nikAyah').value.trim(),
+        tempatLahirAyah: document.getElementById('tempatLahirAyah').value.trim(),
+        tanggalLahirAyah: document.getElementById('tanggalLahirAyah').value,
+        umurAyah: document.getElementById('umurAyah').value,
+        kerjaAyah: document.getElementById('kerjaAyah').value,
+        pendAyah: document.getElementById('pendAyah').value,
         penghasilanAyah: document.getElementById('penghasilanAyah').value,
         namaIbu: document.getElementById('namaIbu').value.trim(),
-        nikThnIbu: document.getElementById('nikThnIbu').value.trim(),
-        kerjaPendIbu: document.getElementById('kerjaPendIbu').value.trim(),
+        nikIbu: document.getElementById('nikIbu').value.trim(),
+        tempatLahirIbu: document.getElementById('tempatLahirIbu').value.trim(),
+        tanggalLahirIbu: document.getElementById('tanggalLahirIbu').value,
+        umurIbu: document.getElementById('umurIbu').value,
+        kerjaIbu: document.getElementById('kerjaIbu').value,
+        pendIbu: document.getElementById('pendIbu').value,
         penghasilanIbu: document.getElementById('penghasilanIbu').value,
         namaWali: document.getElementById('namaWali').value.trim(),
         kerjaWali: document.getElementById('kerjaWali').value.trim(),
