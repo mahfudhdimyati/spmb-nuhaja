@@ -336,7 +336,7 @@
 
 <script>
   // GANTI URL DI BAWAH DENGAN WEB APP URL DARI DEPLOYMENT APPS SCRIPT ANDA
-  const SCRIPT_URL = 'PASTE_WEB_APP_URL_APPS_SCRIPT_DI_SINI';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwAeScseIlfujic3uXvrGiFZ6VsQZKgBfYpLgPdcF8cmNGr2SuOgmAb_jL5ZOyXEB4_PQ/exec';
 
   const readFile = (input) => {
     return new Promise((resolve, reject) => {
@@ -368,7 +368,7 @@
 
     errorBox.classList.add('d-none');
 
-    if (SCRIPT_URL === 'PASTE_WEB_APP_URL_APPS_SCRIPT_DI_SINI') {
+    if (SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbwAeScseIlfujic3uXvrGiFZ6VsQZKgBfYpLgPdcF8cmNGr2SuOgmAb_jL5ZOyXEB4_PQ/exec') {
       errorBox.textContent = 'Web App URL belum diatur di dalam file index.html.';
       errorBox.classList.remove('d-none');
       return;
